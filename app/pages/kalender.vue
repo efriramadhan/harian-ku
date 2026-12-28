@@ -5,6 +5,7 @@ const namaHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 
 const [tahunIni, bulanIni] = hariIni.split("-").map(Number);
 
+// 0 = bulan ini, -1 = bulan lalu, dan seterusnya
 const geser = useState("geser-bulan", () => 0);
 
 const tanggalSatu = computed(
@@ -30,15 +31,75 @@ function keKunci(angka) {
   const h = String(angka).padStart(2, "0");
   return `${tahun.value}-${b}-${h}`;
 }
+
+// Semua catatan di bulan yang sedang dibuka
+const isiBulan = computed(() => {
+  const daftar = [];
+  for (let n = 1; n <= jumlahHari.value; n++) {
+    const isi = semua.value[keKunci(n)];
+    if (isi) daftar.push(isi);
+  }
+  return daftar;
+});
+
+const hariTercatat = computed(
+  () =>
+    isiBulan.value.filter((isi) => daftarKelopak(isi).some((k) => k.terisi))
+      .length,
+);
+
+function jumlahkan(angka) {
+  return angka.reduce((total, n) => total + n, 0);
+}
+
+function palingSering(daftar) {
+  const hitung = {};
+  for (const nama of daftar) hitung[nama] = (hitung[nama] || 0) + 1;
+  return Object.keys(hitung).sort((a, b) => hitung[b] - hitung[a])[0];
+}
+
+const ringkasan = computed(() => {
+  const olahraga = jumlahkan(isiBulan.value.map((isi) => isi.durasi));
+  const tidur = isiBulan.value
+    .map((isi) => hitungTidur(isi.jamTidur, isi.jamBangun))
+    .filter((menit) => menit !== null);
+  const mood = isiBulan.value.map((isi) => isi.mood).filter(Boolean);
+  const meTime = isiBulan.value.flatMap((isi) => isi.meTime);
+
+  return [
+    {
+      nama: "Total olahraga",
+      warna: "#ff7a68",
+      teks: olahraga > 0 ? teksDurasi(olahraga) : "",
+    },
+    {
+      nama: "Rata-rata tidur",
+      warna: "#2f3ea8",
+      teks:
+        tidur.length > 0
+          ? teksDurasi(Math.round(jumlahkan(tidur) / tidur.length))
+          : "",
+    },
+    { nama: "Mood paling sering", warna: "#ffc62e", teks: palingSering(mood) },
+    { nama: "Me time favorit", warna: "#46d19a", teks: palingSering(meTime) },
+  ];
+});
 </script>
 
 <template>
-  <div class="sempit">
-    <h1>{{ judul }}</h1>
-
-    <div class="pindah">
-      <button @click="geser--">← Sebelumnya</button>
-      <button :disabled="geser === 0" @click="geser++">Berikutnya →</button>
+  <div class="halaman">
+    <div class="kepala">
+      <h1>{{ judul }}</h1>
+      <div class="pindah">
+        <button aria-label="Bulan sebelumnya" @click="geser--">←</button>
+        <button
+          aria-label="Bulan berikutnya"
+          :disabled="geser === 0"
+          @click="geser++">
+          →
+        </button>
+        <p>{{ hariTercatat }} hari tercatat</p>
+      </div>
     </div>
 
     <div class="kalender">
@@ -58,20 +119,39 @@ function keKunci(angka) {
       </NuxtLink>
     </div>
 
-    <ul class="keterangan">
-      <li><span style="background: #ff7a68" />Olahraga</li>
-      <li><span style="background: #2f3ea8" />Tidur</li>
-      <li><span style="background: #ffc62e" />Mood</li>
-      <li><span style="background: #46d19a" />Me time</li>
+    <ul class="ringkasan">
+      <li v-for="item in ringkasan" :key="item.nama">
+        <span :style="{ background: item.warna }" />
+        <div>
+          <p>{{ item.nama }}</p>
+          <strong>{{ item.teks || "Belum ada" }}</strong>
+        </div>
+      </li>
     </ul>
   </div>
 </template>
 
 <style scoped>
+.halaman {
+  display: grid;
+  gap: 32px;
+}
+
+.kepala h1 {
+  margin: 0 0 20px;
+}
+
 .pindah {
   display: flex;
-  justify-content: space-between;
-  margin-bottom: 28px;
+  align-items: center;
+  gap: 8px;
+}
+
+.pindah button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 22px;
 }
 
 .pindah button:disabled {
@@ -79,9 +159,13 @@ function keKunci(angka) {
   cursor: default;
 }
 
+.pindah p {
+  margin: 0 0 0 8px;
+}
+
 .kalender {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 12px 10px;
 }
 
@@ -91,15 +175,6 @@ function keKunci(angka) {
   text-align: center;
 }
 
-.keterangan {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
 .tautan {
   color: #151f4d;
   text-decoration: none;
@@ -107,18 +182,63 @@ function keKunci(angka) {
 }
 
 .tautan:hover {
-  transform: scale(1.15);
+  transform: scale(1.1);
 }
 
-.keterangan li {
+.ringkasan {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ringkasan li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
 }
 
-.keterangan span {
-  width: 16px;
-  height: 16px;
+.ringkasan span {
+  flex: none;
+  width: 44px;
+  height: 44px;
   border-radius: 0 100% 0 100%;
+}
+
+.ringkasan p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ringkasan strong {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+@media (min-width: 900px) {
+  .halaman {
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "kepala kalender"
+      "ringkasan kalender";
+    gap: 48px 64px;
+  }
+
+  .kepala {
+    grid-area: kepala;
+  }
+
+  .kalender {
+    grid-area: kalender;
+    gap: 16px 18px;
+  }
+
+  .ringkasan {
+    grid-area: ringkasan;
+    align-content: start;
+  }
 }
 </style>

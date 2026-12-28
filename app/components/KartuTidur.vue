@@ -1,26 +1,13 @@
 <script setup>
 const { catatan } = useCatatan();
 
-function keMenit(jam) {
-  const [j, m] = jam.split(":").map(Number);
-  return j * 60 + m;
-}
+const totalMenit = computed(() =>
+  hitungTidur(catatan.value.jamTidur, catatan.value.jamBangun),
+);
 
-const totalMenit = computed(() => {
-  const { jamTidur, jamBangun } = catatan.value;
-  if (!jamTidur || !jamBangun) return null;
-
-  let selisih = keMenit(jamBangun) - keMenit(jamTidur);
-  if (selisih < 0) selisih += 24 * 60;
-
-  return selisih;
-});
-
-const lamaTidur = computed(() => {
-  if (totalMenit.value === null) return null;
-
-  return `${Math.floor(totalMenit.value / 60)} jam ${totalMenit.value % 60} menit`;
-});
+const lamaTidur = computed(() =>
+  totalMenit.value === null ? null : teksDurasi(totalMenit.value),
+);
 </script>
 
 <template>
