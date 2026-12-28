@@ -29,12 +29,16 @@ function keKunci(angka) {
 
       <span v-for="n in kotakKosong" :key="'kosong-' + n" />
 
-      <BungaHari
+      <NuxtLink
         v-for="n in jumlahHari"
         :key="n"
-        :angka="n"
-        :isi="semua[keKunci(n)]"
-        :hari-ini="keKunci(n) === hariIni" />
+        :to="`/hari/${keKunci(n)}`"
+        class="tautan">
+        <BungaHari
+          :angka="n"
+          :isi="semua[keKunci(n)]"
+          :hari-ini="keKunci(n) === hariIni" />
+      </NuxtLink>
     </div>
 
     <ul class="keterangan">
@@ -66,6 +70,16 @@ function keKunci(angka) {
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
+}
+
+.tautan {
+  color: #151f4d;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.tautan:hover {
+  transform: scale(1.15);
 }
 
 .keterangan li {
