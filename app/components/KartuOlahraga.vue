@@ -41,6 +41,7 @@ function tambah(menit) {
 
 .tombol {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 </style>

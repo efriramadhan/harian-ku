@@ -1,11 +1,4 @@
 <script setup>
-const tanggal = new Date().toLocaleDateString("id-ID", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: "Asia/Jakarta",
-});
-
 const { semua, muat, simpan } = useCatatan();
 
 onMounted(() => {
@@ -15,14 +8,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <main>
-    <p class="tanggal">{{ tanggal }}</p>
-    <h1>Hari ini ngapain aja?</h1>
+  <header>
+    <NuxtLink to="/" class="merek">Harianku</NuxtLink>
+    <nav>
+      <NuxtLink to="/">Hari ini</NuxtLink>
+      <NuxtLink to="/kalender">Kalender</NuxtLink>
+    </nav>
+  </header>
 
-    <KartuOlahraga />
-    <KartuTidur />
-    <KartuMood />
-    <KartuMeTime />
+  <main>
+    <NuxtPage />
   </main>
 </template>
 
@@ -34,20 +29,50 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 20px 0;
+}
+
+header a {
+  color: #151f4d;
+  text-decoration: none;
+}
+
+.merek {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+}
+
+nav a {
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+nav a.router-link-exact-active {
+  background: #151f4d;
+  color: white;
+}
+
 main {
   max-width: 480px;
   margin: 0 auto;
-  padding: 48px 20px;
+  padding: 40px 20px;
 }
 
 h1 {
   margin: 4px 0 28px;
   font-size: 44px;
   line-height: 1;
-}
-
-.tanggal {
-  margin: 0;
 }
 
 .kartu {
