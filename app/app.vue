@@ -26,7 +26,8 @@ body {
   margin: 0;
   background: #e9eefa;
   color: #151f4d;
-  font-family: system-ui, sans-serif;
+  font-family: "Gabarito Variable", sans-serif;
+  font-size: 18px;
 }
 
 header {
@@ -71,8 +72,9 @@ main {
 
 h1 {
   margin: 4px 0 28px;
-  font-size: 44px;
-  line-height: 1;
+  font-size: clamp(44px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 0.95;
 }
 
 .kartu {
@@ -82,7 +84,8 @@ h1 {
 
 .kartu h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 28px;
+  line-height: 1;
 }
 
 button {
@@ -93,5 +96,10 @@ button {
   color: white;
   font: inherit;
   cursor: pointer;
+  transition: transform 0.15s;
+}
+
+button:active {
+  transform: scale(0.94);
 }
 </style>

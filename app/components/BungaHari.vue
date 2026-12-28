@@ -5,16 +5,7 @@ const props = defineProps({
   hariIni: Boolean,
 });
 
-const kelopak = computed(() => [
-  { nama: "olahraga", warna: "#ff7a68", terisi: props.isi?.durasi > 0 },
-  {
-    nama: "tidur",
-    warna: "#2f3ea8",
-    terisi: props.isi?.jamTidur && props.isi?.jamBangun,
-  },
-  { nama: "mood", warna: "#ffc62e", terisi: props.isi?.mood },
-  { nama: "me time", warna: "#46d19a", terisi: props.isi?.meTime.length > 0 },
-]);
+const kelopak = computed(() => daftarKelopak(props.isi));
 </script>
 
 <template>
@@ -23,9 +14,10 @@ const kelopak = computed(() => [
       <span
         v-for="k in kelopak"
         :key="k.nama"
+        :class="{ mekar: k.terisi }"
         :style="{ background: k.terisi ? k.warna : '#d5dcf0' }" />
     </div>
-    <p>{{ angka }}</p>
+    <p v-if="angka">{{ angka }}</p>
   </div>
 </template>
 
@@ -33,17 +25,25 @@ const kelopak = computed(() => [
 .bunga {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 2%;
 }
 
 .bunga span {
   aspect-ratio: 1;
   border-radius: 0 100% 0 100%;
+  transform: scale(0.8);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1),
+    background 0.3s;
 }
 
 .bunga span:nth-child(2),
 .bunga span:nth-child(3) {
   border-radius: 100% 0 100% 0;
+}
+
+.bunga .mekar {
+  transform: scale(1);
 }
 
 p {
