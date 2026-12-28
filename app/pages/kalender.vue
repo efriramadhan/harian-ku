@@ -3,26 +3,43 @@ const { hariIni, semua } = useCatatan();
 
 const namaHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 
-const [tahun, bulan] = hariIni.split("-").map(Number);
+const [tahunIni, bulanIni] = hariIni.split("-").map(Number);
 
-const judul = new Date(tahun, bulan - 1, 1).toLocaleDateString("id-ID", {
-  month: "long",
-  year: "numeric",
-});
+const geser = useState("geser-bulan", () => 0);
 
-const jumlahHari = new Date(tahun, bulan, 0).getDate();
-const kotakKosong = (new Date(tahun, bulan - 1, 1).getDay() + 6) % 7;
+const tanggalSatu = computed(
+  () => new Date(tahunIni, bulanIni - 1 + geser.value, 1),
+);
+const tahun = computed(() => tanggalSatu.value.getFullYear());
+const bulan = computed(() => tanggalSatu.value.getMonth() + 1);
+
+const judul = computed(() =>
+  tanggalSatu.value.toLocaleDateString("id-ID", {
+    month: "long",
+    year: "numeric",
+  }),
+);
+
+const jumlahHari = computed(() =>
+  new Date(tahun.value, bulan.value, 0).getDate(),
+);
+const kotakKosong = computed(() => (tanggalSatu.value.getDay() + 6) % 7);
 
 function keKunci(angka) {
-  const b = String(bulan).padStart(2, "0");
+  const b = String(bulan.value).padStart(2, "0");
   const h = String(angka).padStart(2, "0");
-  return `${tahun}-${b}-${h}`;
+  return `${tahun.value}-${b}-${h}`;
 }
 </script>
 
 <template>
   <div>
     <h1>{{ judul }}</h1>
+
+    <div class="pindah">
+      <button @click="geser--">← Sebelumnya</button>
+      <button :disabled="geser === 0" @click="geser++">Berikutnya →</button>
+    </div>
 
     <div class="kalender">
       <p v-for="nama in namaHari" :key="nama" class="nama-hari">{{ nama }}</p>
@@ -51,6 +68,17 @@ function keKunci(angka) {
 </template>
 
 <style scoped>
+.pindah {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.pindah button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 .kalender {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
