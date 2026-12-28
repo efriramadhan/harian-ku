@@ -1,24 +1,24 @@
 <script setup>
-const durasi = ref(0);
+const { catatan } = useCatatan();
 
 function tambah(menit) {
-  durasi.value += menit;
+  catatan.value.durasi += menit;
 }
 </script>
 
 <template>
   <section class="kartu olahraga">
     <h2>Olahraga</h2>
-    <p class="angka">{{ durasi }}<span>menit</span></p>
+    <p class="angka">{{ catatan.durasi }}<span>menit</span></p>
 
     <div class="tombol">
       <button @click="tambah(5)">+5</button>
       <button @click="tambah(15)">+15</button>
       <button @click="tambah(30)">+30</button>
-      <button @click="durasi = 0">Ulang</button>
+      <button @click="catatan.durasi = 0">Ulang</button>
     </div>
 
-    <p v-if="durasi >= 30">Mantap, sudah 30 menit lebih!</p>
+    <p v-if="catatan.durasi >= 30">Mantap, sudah 30 menit lebih!</p>
   </section>
 </template>
 

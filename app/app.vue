@@ -5,6 +5,13 @@ const tanggal = new Date().toLocaleDateString("id-ID", {
   month: "long",
   timeZone: "Asia/Jakarta",
 });
+
+const { semua, muat, simpan } = useCatatan();
+
+onMounted(() => {
+  muat();
+  watch(semua, simpan, { deep: true });
+});
 </script>
 
 <template>
