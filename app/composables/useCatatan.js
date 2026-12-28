@@ -12,7 +12,6 @@ function catatanKosong() {
 }
 
 export function useCatatan() {
-    // Hasilnya seperti 2026-12-28
     const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' })
 
     const semua = useState('catatan', () => ({ [hariIni]: catatanKosong() }))
@@ -27,5 +26,5 @@ export function useCatatan() {
         localStorage.setItem(KUNCI, JSON.stringify(semua.value))
     }
 
-    return { semua, catatan, muat, simpan }
+    return { hariIni, semua, catatan, muat, simpan }
 }
