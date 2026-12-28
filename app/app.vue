@@ -34,7 +34,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 480px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 20px 20px 0;
 }
@@ -65,7 +65,7 @@ nav a.router-link-exact-active {
 }
 
 main {
-  max-width: 480px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 40px 20px;
 }
@@ -101,5 +101,10 @@ button {
 
 button:active {
   transform: scale(0.94);
+}
+
+.sempit {
+  max-width: 560px;
+  margin: 0 auto;
 }
 </style>

@@ -33,7 +33,7 @@ function keKunci(angka) {
 </script>
 
 <template>
-  <div>
+  <div class="sempit">
     <h1>{{ judul }}</h1>
 
     <div class="pindah">

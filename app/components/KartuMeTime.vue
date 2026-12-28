@@ -52,7 +52,6 @@ function pilih(kegiatan) {
 
 <style scoped>
 .me-time {
-  margin-top: 16px;
   background: #46d19a;
 }
 

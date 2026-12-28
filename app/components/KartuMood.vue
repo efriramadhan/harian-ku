@@ -45,7 +45,6 @@ const { catatan } = useCatatan();
 
 <style scoped>
 .mood {
-  margin-top: 16px;
   background: #ffc62e;
 }
 

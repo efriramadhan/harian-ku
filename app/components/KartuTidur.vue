@@ -40,12 +40,11 @@ const lamaTidur = computed(() => {
 
     <p v-if="lamaTidur" class="hasil">{{ lamaTidur }}</p>
     <p v-else>Isi dua jamnya dulu, ya.</p>
-    <p v-if="totalMenit >= 7 * 60">Tidurmu cukup!"</p>
+    <p v-if="totalMenit >= 7 * 60">Tidurmu cukup!</p>
   </section>
 </template>
 <style scoped>
 .tidur {
-  margin-top: 16px;
   background: #2f3ea8;
   color: white;
 }
@@ -58,6 +57,7 @@ const lamaTidur = computed(() => {
 
 label {
   flex: 1;
+  min-width: 0;
 }
 
 input {
