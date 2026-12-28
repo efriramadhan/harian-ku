@@ -38,6 +38,10 @@ function pilih(kegiatan) {
       {{ dipilih.length }} kegiatan: {{ dipilih.join(", ") }}
     </p>
     <p v-else>Boleh pilih lebih dari satu.</p>
+
+    <button v-if="dipilih.length > 0" class="kosongkan" @click="dipilih = []">
+      Kosongkan
+    </button>
   </section>
 </template>
 
@@ -67,5 +71,9 @@ button {
 
 p {
   margin-bottom: 0;
+}
+
+.kosongkan {
+  margin-top: 16px;
 }
 </style>
