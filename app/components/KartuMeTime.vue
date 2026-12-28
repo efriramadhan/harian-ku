@@ -8,13 +8,15 @@ const daftarKegiatan = [
   "Kumpul teman",
 ];
 
-const dipilih = ref([]);
+const { catatan } = useCatatan();
 
 function pilih(kegiatan) {
-  if (dipilih.value.includes(kegiatan)) {
-    dipilih.value = dipilih.value.filter((item) => item !== kegiatan);
+  if (catatan.value.meTime.includes(kegiatan)) {
+    catatan.value.meTime = catatan.value.meTime.filter(
+      (item) => item !== kegiatan,
+    );
   } else {
-    dipilih.value.push(kegiatan);
+    catatan.value.meTime.push(kegiatan);
   }
 }
 </script>
@@ -27,19 +29,22 @@ function pilih(kegiatan) {
       <button
         v-for="kegiatan in daftarKegiatan"
         :key="kegiatan"
-        :class="{ aktif: dipilih.includes(kegiatan) }"
-        :aria-pressed="dipilih.includes(kegiatan)"
+        :class="{ aktif: catatan.meTime.includes(kegiatan) }"
+        :aria-pressed="catatan.meTime.includes(kegiatan)"
         @click="pilih(kegiatan)">
         {{ kegiatan }}
       </button>
     </div>
 
-    <p v-if="dipilih.length > 0">
-      {{ dipilih.length }} kegiatan: {{ dipilih.join(", ") }}
+    <p v-if="catatan.meTime.length > 0">
+      {{ catatan.meTime.length }} kegiatan: {{ catatan.meTime.join(", ") }}
     </p>
     <p v-else>Boleh pilih lebih dari satu.</p>
 
-    <button v-if="dipilih.length > 0" class="kosongkan" @click="dipilih = []">
+    <button
+      v-if="catatan.meTime.length > 0"
+      class="kosongkan"
+      @click="catatan.meTime = []">
       Kosongkan
     </button>
   </section>

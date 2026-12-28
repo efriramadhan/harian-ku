@@ -1,6 +1,5 @@
 <script setup>
-const jamTidur = ref("");
-const jamBangun = ref("");
+const { catatan } = useCatatan();
 
 function keMenit(jam) {
   const [j, m] = jam.split(":").map(Number);
@@ -8,9 +7,10 @@ function keMenit(jam) {
 }
 
 const totalMenit = computed(() => {
-  if (!jamTidur.value || !jamBangun.value) return null;
+  const { jamTidur, jamBangun } = catatan.value;
+  if (!jamTidur || !jamBangun) return null;
 
-  let selisih = keMenit(jamBangun.value) - keMenit(jamTidur.value);
+  let selisih = keMenit(jamBangun) - keMenit(jamTidur);
   if (selisih < 0) selisih += 24 * 60;
 
   return selisih;
@@ -30,11 +30,11 @@ const lamaTidur = computed(() => {
     <div class="jam">
       <label>
         Tidur semalam
-        <input v-model="jamTidur" type="time" />
+        <input v-model="catatan.jamTidur" type="time" />
       </label>
       <label>
         Bangun
-        <input v-model="jamBangun" type="time" />
+        <input v-model="catatan.jamBangun" type="time" />
       </label>
     </div>
 

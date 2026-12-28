@@ -7,8 +7,7 @@ const daftarMood = [
   { nama: "Senang", mulut: "M13 27 Q24 43 35 27 Z" },
 ];
 
-const moodDipilih = ref("");
-const catatan = ref("");
+const { catatan } = useCatatan();
 </script>
 
 <template>
@@ -19,9 +18,9 @@ const catatan = ref("");
       <button
         v-for="mood in daftarMood"
         :key="mood.nama"
-        :class="{ aktif: moodDipilih === mood.nama }"
-        :aria-pressed="moodDipilih === mood.nama"
-        @click="moodDipilih = mood.nama">
+        :class="{ aktif: catatan.mood === mood.nama }"
+        :aria-pressed="catatan.mood === mood.nama"
+        @click="catatan.mood = mood.nama">
         <svg viewBox="0 0 48 48">
           <circle class="wajah" cx="24" cy="24" r="22" />
           <circle class="mata" cx="17" cy="19" r="2.5" />
@@ -32,11 +31,14 @@ const catatan = ref("");
       </button>
     </div>
 
-    <p v-if="moodDipilih">Mood hari ini: {{ moodDipilih }}</p>
+    <p v-if="catatan.mood">Mood hari ini: {{ catatan.mood }}</p>
 
     <label>
       Catatan singkat
-      <textarea v-model="catatan" rows="2" placeholder="Hari ini rasanya..." />
+      <textarea
+        v-model="catatan.ceritaMood"
+        rows="2"
+        placeholder="Hari ini rasanya..." />
     </label>
   </section>
 </template>
