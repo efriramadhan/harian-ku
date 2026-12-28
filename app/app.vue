@@ -32,6 +32,7 @@ function tambah(menit) {
       <p v-if="durasi >= 30">Mantap, sudah 30 menit lebih!</p>
     </section>
     <KartuTidur />
+    <KartuMood />
   </main>
 </template>
 

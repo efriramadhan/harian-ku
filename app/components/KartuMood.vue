@@ -32,6 +32,8 @@ const catatan = ref("");
       </button>
     </div>
 
+    <p v-if="moodDipilih">Mood hari ini: {{ moodDipilih }}</p>
+
     <label>
       Catatan singkat
       <textarea v-model="catatan" rows="2" placeholder="Hari ini rasanya..." />
