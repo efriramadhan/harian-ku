@@ -5,12 +5,6 @@ const tanggal = new Date().toLocaleDateString("id-ID", {
   month: "long",
   timeZone: "Asia/Jakarta",
 });
-
-const durasi = ref(0);
-
-function tambah(menit) {
-  durasi.value += menit;
-}
 </script>
 
 <template>
@@ -18,19 +12,7 @@ function tambah(menit) {
     <p class="tanggal">{{ tanggal }}</p>
     <h1>Hari ini ngapain aja?</h1>
 
-    <section class="kartu">
-      <h2>Olahraga</h2>
-      <p class="angka">{{ durasi }}<span>menit</span></p>
-
-      <div class="tombol">
-        <button @click="tambah(5)">+5</button>
-        <button @click="tambah(15)">+15</button>
-        <button @click="tambah(30)">+30</button>
-        <button @click="durasi = 0">Ulang</button>
-      </div>
-
-      <p v-if="durasi >= 30">Mantap, sudah 30 menit lebih!</p>
-    </section>
+    <KartuOlahraga />
     <KartuTidur />
     <KartuMood />
   </main>
@@ -63,29 +45,11 @@ h1 {
 .kartu {
   padding: 28px;
   border-radius: 32px;
-  background: #ff7a68;
 }
 
 .kartu h2 {
   margin: 0;
   font-size: 22px;
-}
-
-.angka {
-  margin: 12px 0 20px;
-  font-size: 88px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.angka span {
-  margin-left: 8px;
-  font-size: 22px;
-}
-
-.tombol {
-  display: flex;
-  gap: 8px;
 }
 
 button {
