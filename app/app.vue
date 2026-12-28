@@ -15,6 +15,7 @@ const tanggal = new Date().toLocaleDateString("id-ID", {
     <KartuOlahraga />
     <KartuTidur />
     <KartuMood />
+    <KartuMeTime />
   </main>
 </template>
 
