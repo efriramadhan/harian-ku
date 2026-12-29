@@ -8,10 +8,6 @@ const persen = computed(() =>
 function ubah(ml) {
   catatan.value.airMl = Math.max(catatan.value.airMl + ml, 0);
 }
-
-function keLiter(ml) {
-  return (ml / 1000).toLocaleString("id-ID", { maximumFractionDigits: 2 });
-}
 </script>
 
 <template>

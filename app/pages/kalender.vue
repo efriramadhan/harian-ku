@@ -44,11 +44,7 @@ const isiBulan = computed(() => {
   return daftar;
 });
 
-const hariTercatat = computed(
-  () =>
-    isiBulan.value.filter((isi) => daftarKelopak(isi).some((k) => k.terisi))
-      .length,
-);
+const hariTercatat = computed(() => isiBulan.value.filter(adaCatatan).length);
 
 function jumlahkan(angka) {
   return angka.reduce((total, n) => total + n, 0);
@@ -67,6 +63,10 @@ const ringkasan = computed(() => {
     .filter((menit) => menit !== null);
   const mood = isiBulan.value.map((isi) => isi.mood).filter(Boolean);
   const meTime = isiBulan.value.flatMap((isi) => isi.meTime);
+  const air = isiBulan.value.map((isi) => isi.airMl).filter((ml) => ml > 0);
+  const buahSayur = isiBulan.value.filter((isi) =>
+    isi.makan.includes("Buah/sayur"),
+  ).length;
 
   return [
     {
@@ -84,6 +84,17 @@ const ringkasan = computed(() => {
     },
     { nama: "Mood paling sering", warna: "#ffc62e", teks: palingSering(mood) },
     { nama: "Me time favorit", warna: "#46d19a", teks: palingSering(meTime) },
+    {
+      nama: "Rata-rata minum",
+      warna: "#5cc8f2",
+      teks:
+        air.length > 0 ? `${keLiter(jumlahkan(air) / air.length)} liter` : "",
+    },
+    {
+      nama: "Makan buah/sayur",
+      warna: "#1b7d52",
+      teks: buahSayur > 0 ? `${buahSayur} hari` : "",
+    },
   ];
 });
 </script>
