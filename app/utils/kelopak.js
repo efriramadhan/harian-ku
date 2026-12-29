@@ -6,3 +6,8 @@ export function daftarKelopak(isi) {
         { nama: 'me time', warna: '#46d19a', terisi: isi?.meTime.length > 0 },
     ]
 }
+
+export function adaCatatan(isi) {
+    if (!isi) return false
+    return daftarKelopak(isi).some((k) => k.terisi) || isi.airMl > 0 || isi.makan.length > 0
+}

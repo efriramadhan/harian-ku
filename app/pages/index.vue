@@ -14,27 +14,31 @@ const jumlahTerisi = computed(
 </script>
 
 <template>
-  <div class="beranda">
-    <div class="pembuka">
-      <div>
-        <p class="tanggal">{{ tanggal }}</p>
-        <h1>Hari ini ngapain aja?</h1>
-        <p class="jumlah">{{ jumlahTerisi }} dari 4 kelopak sudah mekar</p>
+  <div>
+    <div class="beranda">
+      <div class="pembuka">
+        <div>
+          <p class="tanggal">{{ tanggal }}</p>
+          <h1>Hari ini ngapain aja?</h1>
+          <p class="jumlah">{{ jumlahTerisi }} dari 4 kelopak sudah mekar</p>
+        </div>
+        <div class="tanaman">
+          <BungaHari :isi="catatan" class="mahkota" />
+          <TangkaiBunga :jumlah="catatan.makan.length" class="batang" />
+        </div>
       </div>
-      <div class="tanaman">
-        <BungaHari :isi="catatan" class="mahkota" />
-        <TangkaiBunga :jumlah="catatan.makan.length" class="batang" />
+
+      <div class="daftar-kartu">
+        <KartuOlahraga />
+        <KartuTidur />
+        <KartuMood />
+        <KartuMeTime />
+        <KartuAir />
+        <KartuMakan />
       </div>
     </div>
 
-    <div class="daftar-kartu">
-      <KartuOlahraga />
-      <KartuTidur />
-      <KartuMood />
-      <KartuMeTime />
-      <KartuAir />
-      <KartuMakan />
-    </div>
+    <TamanMinggu />
   </div>
 </template>
 
