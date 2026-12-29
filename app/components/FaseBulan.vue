@@ -28,6 +28,7 @@ const warna = computed(() =>
 svg {
   display: block;
   width: 100%;
+  overflow: visible;
 }
 
 .batas {
