@@ -29,6 +29,7 @@ const jumlahTerisi = computed(
       <KartuTidur />
       <KartuMood />
       <KartuMeTime />
+      <KartuAir />
     </div>
   </div>
 </template>

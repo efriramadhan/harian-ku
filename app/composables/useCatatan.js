@@ -8,10 +8,13 @@ function catatanKosong() {
         mood: '',
         ceritaMood: '',
         meTime: [],
+        airMl: 0,
+        makan: [],
     }
 }
 
 export function useCatatan() {
+    // Hasilnya seperti 2026-12-28
     const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' })
 
     const semua = useState('catatan', () => ({ [hariIni]: catatanKosong() }))
@@ -19,7 +22,13 @@ export function useCatatan() {
 
     function muat() {
         const tersimpan = JSON.parse(localStorage.getItem(KUNCI) || '{}')
-        semua.value = { [hariIni]: catatanKosong(), ...tersimpan }
+        const hasil = { [hariIni]: catatanKosong() }
+
+        for (const tanggal in tersimpan) {
+            hasil[tanggal] = { ...catatanKosong(), ...tersimpan[tanggal] }
+        }
+
+        semua.value = hasil
     }
 
     function simpan() {

@@ -6,6 +6,11 @@ const props = defineProps({
 });
 
 const kelopak = computed(() => daftarKelopak(props.isi));
+
+// 0 sampai 1, mengikuti jumlah air
+const ukuranPusat = computed(() =>
+  Math.min((props.isi?.airMl || 0) / TARGET_AIR, 1),
+);
 </script>
 
 <template>
@@ -16,6 +21,7 @@ const kelopak = computed(() => daftarKelopak(props.isi));
         :key="k.nama"
         :class="{ mekar: k.terisi }"
         :style="{ background: k.terisi ? k.warna : '#d5dcf0' }" />
+      <div class="pusat" :style="{ transform: `scale(${ukuranPusat})` }" />
     </div>
     <p v-if="angka">{{ angka }}</p>
   </div>
@@ -23,6 +29,7 @@ const kelopak = computed(() => daftarKelopak(props.isi));
 
 <style scoped>
 .bunga {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2%;
@@ -44,6 +51,15 @@ const kelopak = computed(() => daftarKelopak(props.isi));
 
 .bunga .mekar {
   transform: scale(1);
+}
+
+.pusat {
+  position: absolute;
+  inset: 33%;
+  border-radius: 50%;
+  background: #5cc8f2;
+  box-shadow: 0 0 0 2px #e9eefa;
+  transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 
 p {
