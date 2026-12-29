@@ -13,19 +13,24 @@ function catatanKosong() {
     }
 }
 
-export function useCatatan() {
+export function useCatatan(pilihan) {
     // Hasilnya seperti 2026-12-28
     const hariIni = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' })
 
-    const semua = useState('catatan', () => ({ [hariIni]: catatanKosong() }))
-    const catatan = computed(() => semua.value[hariIni])
+    // Tanggal yang diisi: dari halaman, atau hari ini kalau tidak ada
+    const tanggal = pilihan || inject('tanggal', hariIni)
+
+    const semua = useState('catatan', () => ({}))
+    if (!semua.value[tanggal]) semua.value[tanggal] = catatanKosong()
+
+    const catatan = computed(() => semua.value[tanggal])
 
     function muat() {
         const tersimpan = JSON.parse(localStorage.getItem(KUNCI) || '{}')
-        const hasil = { [hariIni]: catatanKosong() }
+        const hasil = { ...semua.value }
 
-        for (const tanggal in tersimpan) {
-            hasil[tanggal] = { ...catatanKosong(), ...tersimpan[tanggal] }
+        for (const kunci in tersimpan) {
+            hasil[kunci] = { ...catatanKosong(), ...tersimpan[kunci] }
         }
 
         semua.value = hasil
