@@ -6,7 +6,18 @@ const props = defineProps({
 const { hariIni, semua } = useCatatan();
 
 const penuh = computed(() => jumlahTerisi(semua.value[props.tanggal]) / 6);
-const beruntun = computed(() => hitungBeruntun(semua.value, hariIni));
+// Hari ini: jumlah hari beruntun. Hari lain: nama bulannya.
+const keterangan = computed(() => {
+  if (props.tanggal !== hariIni) {
+    return new Date(`${props.tanggal}T00:00:00`).toLocaleDateString("id-ID", {
+      month: "long",
+      year: "numeric",
+    });
+  }
+
+  const beruntun = hitungBeruntun(semua.value, hariIni);
+  return beruntun > 0 ? `${beruntun} lantai beruntun` : "";
+});
 
 const namaHari = computed(() =>
   new Date(`${props.tanggal}T00:00:00`).toLocaleDateString("id-ID", {
@@ -32,7 +43,7 @@ const pantulan = [
     <div class="tanggal" :class="{ gelap: penuh < 0.5 }">
       <strong>{{ Number(tanggal.slice(8)) }}</strong>
       <p>{{ namaHari }}</p>
-      <p v-if="beruntun > 0" class="beruntun">{{ beruntun }} lantai beruntun</p>
+      <p class="keterangan">{{ keterangan }}</p>
     </div>
 
     <MenaraBulan class="menara" :tanggal="tanggal" />

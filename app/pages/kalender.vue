@@ -1,6 +1,4 @@
 <script setup>
-definePageMeta({ layout: "malam" });
-
 const { hariIni, semua } = useCatatan();
 
 const namaHari = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];

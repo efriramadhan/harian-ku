@@ -4,7 +4,7 @@ const props = defineProps({
   tanggal: { type: String, required: true },
 });
 
-const { semua } = useCatatan();
+const { hariIni, semua } = useCatatan();
 
 const TINGGI = 16.5;
 const DASAR = 530;
@@ -36,6 +36,7 @@ const daftarLantai = computed(() => {
 
     daftar.push({
       nomor,
+      kunci,
       kanan,
       tengah: atas + TINGGI / 2,
       bentuk: `M${kiri} ${bawah}L${kiri + 5} ${atas}H${kanan + 5}L${kanan} ${bawah}Z`,
@@ -74,7 +75,7 @@ const penanda = computed(() =>
     <g
       v-for="lantai in daftarLantai"
       :key="lantai.nomor"
-      :class="{ kini: lantai.nomor === hariKe, nanti: lantai.nomor > hariKe }">
+      :class="{ kini: lantai.nomor === hariKe, nanti: lantai.kunci > hariIni }">
       <path v-if="lantai.atap" class="atap" :d="lantai.atap" />
       <path class="dinding" :d="lantai.bentuk" />
       <rect

@@ -1,20 +1,10 @@
 <script setup>
-const { catatan } = useCatatan();
-
-const tanggal = new Date().toLocaleDateString("id-ID", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: "Asia/Jakarta",
-});
+const { hariIni } = useCatatan();
 </script>
 
 <template>
   <div>
-    <PapanHari
-      :catatan="catatan"
-      :keterangan="tanggal"
-      judul="Hari ini ngapain aja?" />
-    <TamanMinggu />
+    <PemandanganMalam :tanggal="hariIni" />
+    <MenuHarian />
   </div>
 </template>
