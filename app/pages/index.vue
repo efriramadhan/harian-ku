@@ -21,7 +21,10 @@ const jumlahTerisi = computed(
         <h1>Hari ini ngapain aja?</h1>
         <p class="jumlah">{{ jumlahTerisi }} dari 4 kelopak sudah mekar</p>
       </div>
-      <BungaHari :isi="catatan" />
+      <div class="tanaman">
+        <BungaHari :isi="catatan" class="mahkota" />
+        <TangkaiBunga :jumlah="catatan.makan.length" class="batang" />
+      </div>
     </div>
 
     <div class="daftar-kartu">
@@ -30,6 +33,7 @@ const jumlahTerisi = computed(
       <KartuMood />
       <KartuMeTime />
       <KartuAir />
+      <KartuMakan />
     </div>
   </div>
 </template>
@@ -50,6 +54,19 @@ const jumlahTerisi = computed(
 .tanggal,
 .jumlah {
   margin: 0;
+}
+
+.tanaman {
+  max-width: 220px;
+}
+
+.mahkota {
+  position: relative;
+  z-index: 1;
+}
+
+.batang {
+  margin-top: -50%;
 }
 
 .daftar-kartu {
