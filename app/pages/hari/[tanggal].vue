@@ -10,6 +10,8 @@ const judul = new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID", {
   month: "long",
 });
 
+useHead({ title: judul });
+
 const ringkasan = computed(() => {
   const isi = semua.value[tanggal];
   if (!isi) return [];

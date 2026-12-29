@@ -1,5 +1,8 @@
 <script setup>
 const { semua, muat, simpan } = useCatatan();
+useHead({
+  titleTemplate: (judul) => (judul ? `${judul} | Harianku` : "Harianku"),
+});
 
 onMounted(() => {
   muat();
@@ -9,7 +12,10 @@ onMounted(() => {
 
 <template>
   <header>
-    <NuxtLink to="/" class="merek">Harianku</NuxtLink>
+    <NuxtLink to="/" class="merek">
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      Harianku
+    </NuxtLink>
     <nav>
       <NuxtLink to="/">Hari ini</NuxtLink>
       <NuxtLink to="/kalender">Kalender</NuxtLink>
@@ -45,6 +51,9 @@ header a {
 }
 
 .merek {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 20px;
   font-weight: 800;
 }
@@ -106,5 +115,27 @@ button:active {
 .sempit {
   max-width: 560px;
   margin: 0 auto;
+}
+
+.muncul-enter-active,
+.muncul-leave-active {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.muncul-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.muncul-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
 </style>

@@ -21,6 +21,8 @@ const judul = computed(() =>
   }),
 );
 
+useHead({ title: judul });
+
 const jumlahHari = computed(() =>
   new Date(tahun.value, bulan.value, 0).getDate(),
 );
