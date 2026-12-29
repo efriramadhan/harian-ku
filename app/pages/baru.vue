@@ -7,5 +7,6 @@ const { hariIni } = useCatatan();
 <template>
   <div>
     <PemandanganMalam :tanggal="hariIni" />
+    <MenuHarian />
   </div>
 </template>
