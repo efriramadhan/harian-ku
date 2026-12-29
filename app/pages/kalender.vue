@@ -44,7 +44,9 @@ const isiBulan = computed(() => {
   return daftar;
 });
 
-const hariTercatat = computed(() => isiBulan.value.filter(adaCatatan).length);
+const hariTercatat = computed(
+  () => isiBulan.value.filter((isi) => jumlahTerisi(isi) > 0).length,
+);
 
 function jumlahkan(angka) {
   return angka.reduce((total, n) => total + n, 0);
@@ -69,40 +71,39 @@ const ringkasan = computed(() => {
   ).length;
 
   return [
-    {
-      nama: "Total olahraga",
-      warna: "#ff7a68",
-      teks: olahraga > 0 ? teksDurasi(olahraga) : "",
-    },
+    { nama: "Total olahraga", teks: olahraga > 0 ? teksDurasi(olahraga) : "" },
     {
       nama: "Rata-rata tidur",
-      warna: "#2f3ea8",
       teks:
         tidur.length > 0
           ? teksDurasi(Math.round(jumlahkan(tidur) / tidur.length))
           : "",
     },
-    { nama: "Mood paling sering", warna: "#ffc62e", teks: palingSering(mood) },
-    { nama: "Me time favorit", warna: "#46d19a", teks: palingSering(meTime) },
+    { nama: "Mood paling sering", teks: palingSering(mood) },
+    { nama: "Me time favorit", teks: palingSering(meTime) },
     {
       nama: "Rata-rata minum",
-      warna: "#5cc8f2",
       teks:
         air.length > 0 ? `${keLiter(jumlahkan(air) / air.length)} liter` : "",
     },
     {
       nama: "Makan buah/sayur",
-      warna: "#1b7d52",
       teks: buahSayur > 0 ? `${buahSayur} hari` : "",
     },
   ];
 });
+
+// Bulan ini: lantai hari ini. Bulan lalu: lantai paling atas.
+const lantaiMenara = computed(() =>
+  geser.value === 0 ? hariIni : keKunci(jumlahHari.value),
+);
 </script>
 
 <template>
   <div class="halaman">
-    <div class="kepala">
+    <div class="kiri">
       <h1>{{ judul }}</h1>
+
       <div class="pindah">
         <button aria-label="Bulan sebelumnya" @click="geser--">←</button>
         <button
@@ -113,6 +114,13 @@ const ringkasan = computed(() => {
         </button>
         <p>{{ hariTercatat }} hari tercatat</p>
       </div>
+
+      <dl>
+        <div v-for="item in ringkasan" :key="item.nama">
+          <dt>{{ item.nama }}</dt>
+          <dd>{{ item.teks || "Belum ada" }}</dd>
+        </div>
+      </dl>
     </div>
 
     <div class="kalender">
@@ -124,47 +132,57 @@ const ringkasan = computed(() => {
         v-for="n in jumlahHari"
         :key="n"
         :to="`/hari/${keKunci(n)}`"
-        class="tautan">
-        <BungaHari
-          :angka="n"
-          :isi="semua[keKunci(n)]"
-          :hari-ini="keKunci(n) === hariIni" />
+        class="hari"
+        :class="{ kini: keKunci(n) === hariIni, nanti: keKunci(n) > hariIni }">
+        <FaseBulan :penuh="jumlahTerisi(semua[keKunci(n)]) / 6" />
+        <span>{{ n }}</span>
       </NuxtLink>
     </div>
 
-    <ul class="ringkasan">
-      <li v-for="item in ringkasan" :key="item.nama">
-        <span :style="{ background: item.warna }" />
-        <div>
-          <p>{{ item.nama }}</p>
-          <strong>{{ item.teks || "Belum ada" }}</strong>
-        </div>
-      </li>
-    </ul>
+    <MenaraBulan class="menara" :tanggal="lantaiMenara" />
   </div>
 </template>
 
 <style scoped>
 .halaman {
+  --s: min(1.25px, 100dvh / 800, 100vw / 1536);
+  position: relative;
   display: grid;
-  gap: 32px;
+  grid-template-columns: calc(430 * var(--s)) calc(560 * var(--s));
+  gap: calc(56 * var(--s));
+  padding: calc(18 * var(--s)) 48px;
+  font-style: italic;
 }
 
-.kepala h1 {
-  margin: 0 0 20px;
+h1 {
+  margin: 0;
+  font-size: calc(116 * var(--s));
+  font-weight: 800;
+  font-stretch: 64%;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  word-spacing: 0.1em;
 }
 
 .pindah {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin: calc(28 * var(--s)) 0 calc(36 * var(--s));
+}
+
+.pindah p {
+  margin: 0 0 0 10px;
 }
 
 .pindah button {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  font-size: 22px;
+  padding: 8px 18px;
+  border-radius: 0;
+  background: white;
+  color: var(--tinta);
+  font-size: 20px;
+  font-weight: 800;
+  transform: skewX(-12deg);
 }
 
 .pindah button:disabled {
@@ -172,86 +190,109 @@ const ringkasan = computed(() => {
   cursor: default;
 }
 
-.pindah p {
-  margin: 0 0 0 8px;
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(20 * var(--s)) 20px;
+  margin: 0;
+}
+
+dt {
+  color: var(--teks-lembut);
+  font-size: max(14px, calc(17 * var(--s)));
+}
+
+dd {
+  margin: 0;
+  font-size: max(20px, calc(31 * var(--s)));
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1.1;
 }
 
 .kalender {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px 10px;
+  gap: calc(12 * var(--s)) calc(24 * var(--s));
+  align-content: start;
 }
 
 .nama-hari {
   margin: 0;
-  font-size: 14px;
+  color: var(--teks-lembut);
+  font-size: max(14px, calc(16 * var(--s)));
   text-align: center;
 }
 
-.tautan {
-  color: #151f4d;
+.hari {
+  color: white;
+  font-size: max(14px, calc(17 * var(--s)));
+  font-weight: 700;
+  text-align: center;
   text-decoration: none;
-  transition: transform 0.2s;
+  transition: translate 0.2s;
 }
 
-.tautan:hover {
-  transform: scale(1.1);
+.hari:hover {
+  translate: 0 -5px;
 }
 
-.ringkasan {
-  display: grid;
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.hari span {
+  display: inline-block;
+  margin-top: calc(6 * var(--s));
+  padding: 0 9px;
+  line-height: 1.35;
 }
 
-.ringkasan li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.ringkasan span {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 0 100% 0 100%;
-}
-
-.ringkasan p {
-  margin: 0;
-  font-size: 16px;
-}
-
-.ringkasan strong {
-  font-size: 24px;
+.kini span {
+  background: white;
+  color: var(--tinta);
   font-weight: 800;
-  line-height: 1.1;
+  transform: skewX(-12deg);
 }
 
-@media (min-width: 900px) {
+.nanti {
+  opacity: 0.4;
+}
+
+.menara {
+  position: fixed;
+  right: 0;
+  bottom: 19vh;
+  width: calc(400 * var(--s));
+  pointer-events: none;
+}
+
+@media (max-width: 899px) {
   .halaman {
-    grid-template-columns: 340px minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "kepala kalender"
-      "ringkasan kalender";
-    gap: 48px 64px;
+    --s: calc(100vw / 690);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 12px 20px 40px;
   }
 
-  .kepala {
-    grid-area: kepala;
+  .menara {
+    display: none;
+  }
+
+  /* Di HP: judul, kalender, lalu ringkasan */
+  .kiri {
+    display: contents;
+  }
+
+  h1,
+  .pindah {
+    order: 0;
+    margin: 0;
   }
 
   .kalender {
-    grid-area: kalender;
-    gap: 16px 18px;
+    order: 1;
+    gap: 14px 12px;
   }
 
-  .ringkasan {
-    grid-area: ringkasan;
-    align-content: start;
+  dl {
+    order: 2;
   }
 }
 </style>

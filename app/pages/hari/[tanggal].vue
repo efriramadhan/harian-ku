@@ -7,9 +7,9 @@ definePageMeta({
 const route = useRoute();
 const tanggal = route.params.tanggal;
 
-const { hariIni, catatan } = useCatatan(tanggal);
+const { hariIni } = useCatatan(tanggal);
 
-// Semua kartu di halaman ini ikut memakai tanggal ini
+// Menu di halaman ini ikut memakai tanggal ini
 provide("tanggal", tanggal);
 
 const judul = new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID", {
@@ -23,24 +23,45 @@ useHead({ title: judul });
 
 <template>
   <div>
-    <NuxtLink to="/kalender" class="kembali">← Kalender</NuxtLink>
+    <PemandanganMalam :tanggal="tanggal" />
 
-    <div v-if="tanggal > hariIni">
-      <h1>{{ judul }}</h1>
-      <p>Hari ini belum sampai. Balik lagi nanti, ya.</p>
+    <div v-if="tanggal > hariIni" class="belum">
+      <h1>Lantai ini belum sampai</h1>
+      <NuxtLink to="/">Kembali ke hari ini</NuxtLink>
     </div>
-    <PapanHari
-      v-else
-      :catatan="catatan"
-      :judul="judul"
-      keterangan="Lengkapi atau perbaiki catatan" />
+    <MenuHarian v-else />
   </div>
 </template>
 
 <style scoped>
-.kembali {
-  display: inline-block;
-  margin-bottom: 24px;
-  color: #151f4d;
+.belum {
+  position: relative;
+  max-width: 520px;
+  padding: 60px 48px;
+  font-style: italic;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 800;
+  font-stretch: 64%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  word-spacing: 0.1em;
+}
+
+a {
+  color: white;
+  font-size: 20px;
+  text-decoration-color: var(--jendela);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 899px) {
+  .belum {
+    padding: 28px 20px 48px;
+  }
 }
 </style>

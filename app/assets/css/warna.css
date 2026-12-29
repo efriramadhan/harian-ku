@@ -1,0 +1,27 @@
+:root,
+.siang {
+  --langit: #0b62f0;
+  --langit-tua: #0850cf;
+  --langit-muda: #1c86ff;
+  --kilau: #23b4ff;
+  --air: #07308f;
+  --tinta: #071a5c;
+  --bulan: #ffffff;
+  --bulan-gelap: #0a3aa6;
+  --jendela: #5fdcff;
+  --teks-lembut: #a5e6ff;
+}
+
+/* Jam 12 malam sampai jam 5 pagi */
+.tengah-malam {
+  --langit: #0b7f7d;
+  --langit-tua: #076463;
+  --langit-muda: #17988f;
+  --kilau: #48d1ab;
+  --air: #053f45;
+  --tinta: #04262d;
+  --bulan: #f4f6c6;
+  --bulan-gelap: #086a69;
+  --jendela: #cdf07a;
+  --teks-lembut: #b5efe0;
+}
