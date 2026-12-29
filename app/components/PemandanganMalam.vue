@@ -114,7 +114,7 @@ const pantulan = [
   line-height: 1.3;
 }
 
-.tanggal .beruntun {
+.tanggal .keterangan {
   font-size: 2.7cqw;
   font-weight: 600;
 }
