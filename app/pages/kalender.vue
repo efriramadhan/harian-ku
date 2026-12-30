@@ -97,6 +97,26 @@ const ringkasan = computed(() => {
 const lantaiMenara = computed(() =>
   geser.value === 0 ? hariIni : keKunci(jumlahHari.value),
 );
+
+// Bulan yang butuh 6 baris dibuat lebih rapat
+const jumlahBaris = computed(() =>
+  Math.ceil((kotakKosong.value + jumlahHari.value) / 7),
+);
+
+// Hari yang sedang disorot mouse, isinya tampil di atas air
+const sorotan = ref(lantaiMenara.value);
+watch(lantaiMenara, (tanggal) => (sorotan.value = tanggal));
+
+const isiSorotan = computed(() => {
+  const isi = semua.value[sorotan.value];
+  return jumlahTerisi(isi) > 0 ? isi : null;
+});
+
+const namaSorotan = computed(() =>
+  new Date(`${sorotan.value}T00:00:00`).toLocaleDateString("id-ID", {
+    weekday: "long",
+  }),
+);
 </script>
 
 <template>
@@ -123,23 +143,43 @@ const lantaiMenara = computed(() =>
       </dl>
     </div>
 
-    <div class="kalender">
+    <div class="kalender" :class="{ rapat: jumlahBaris === 6 }">
       <p v-for="nama in namaHari" :key="nama" class="nama-hari">{{ nama }}</p>
 
       <span v-for="n in kotakKosong" :key="'kosong-' + n" />
 
       <NuxtLink
         v-for="n in jumlahHari"
-        :key="n"
+        :key="keKunci(n)"
         :to="`/hari/${keKunci(n)}`"
         class="hari"
-        :class="{ kini: keKunci(n) === hariIni, nanti: keKunci(n) > hariIni }">
-        <FaseBulan :penuh="jumlahTerisi(semua[keKunci(n)]) / 6" />
+        :style="{ '--nomor': n }"
+        :class="{ kini: keKunci(n) === hariIni, nanti: keKunci(n) > hariIni }"
+        @mouseenter="sorotan = keKunci(n)"
+        @focus="sorotan = keKunci(n)">
+        <FaseBulan class="bulan" :penuh="jumlahTerisi(semua[keKunci(n)]) / 6" />
         <span>{{ n }}</span>
       </NuxtLink>
     </div>
 
     <MenaraBulan class="menara" :tanggal="lantaiMenara" />
+
+    <div :key="sorotan" class="sorotan">
+      <strong>{{ Number(sorotan.slice(8)) }}</strong>
+      <p>{{ namaSorotan }}</p>
+
+      <dl v-if="isiSorotan">
+        <div v-for="kategori in daftarKategori" :key="kategori.nama">
+          <dt>{{ kategori.nama }}</dt>
+          <dd>{{ kategori.nilai(isiSorotan).join(" ") }}</dd>
+        </div>
+      </dl>
+      <p v-else class="kosong">
+        {{
+          sorotan > hariIni ? "Lantai ini belum sampai" : "Tidak ada catatan"
+        }}
+      </p>
+    </div>
   </div>
 </template>
 
@@ -293,6 +333,103 @@ dd {
 
   dl {
     order: 2;
+  }
+}
+
+/* Bulan-bulan muncul bergantian dari tanggal 1 */
+.hari {
+  animation: mekar 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+  animation-delay: calc(0.1s + var(--nomor) * 25ms);
+}
+
+@keyframes mekar {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+.kiri > * {
+  animation: geser-masuk 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+.kiri > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.kiri > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes geser-masuk {
+  from {
+    opacity: 0;
+    translate: -120px 0;
+  }
+}
+
+.rapat {
+  row-gap: calc(5 * var(--s));
+}
+
+.rapat .bulan {
+  width: 84%;
+  margin: 0 auto;
+}
+
+.rapat .hari span {
+  margin-top: 1px;
+}
+
+/* Isi singkat hari yang disorot, di atas air */
+.sorotan {
+  position: fixed;
+  right: 48px;
+  bottom: 0;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--s));
+  height: 19vh;
+  animation: geser-masuk 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.sorotan strong {
+  font-size: calc(104 * var(--s));
+  font-weight: 800;
+  font-stretch: 64%;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.sorotan p {
+  margin: 0;
+  width: calc(120 * var(--s));
+  font-size: max(18px, calc(24 * var(--s)));
+  font-weight: 800;
+}
+
+.sorotan .kosong {
+  width: auto;
+  color: var(--teks-lembut);
+}
+
+.sorotan dl {
+  display: flex;
+  gap: calc(44 * var(--s));
+}
+
+@media (max-width: 899px) {
+  .sorotan {
+    display: none;
+  }
+
+  .rapat {
+    row-gap: 14px;
+  }
+
+  .rapat .bulan {
+    width: 100%;
   }
 }
 </style>
