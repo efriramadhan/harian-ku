@@ -3,18 +3,18 @@ defineProps({
   nama: { type: String, required: true },
 });
 
-const { catatan } = useCatatan();
+const { semua, catatan } = useCatatan();
 
 const daftarMood = ["Berat", "Kurang", "Biasa", "Baik", "Senang"];
-const daftarMeTime = [
-  "Main game",
-  "Baca",
-  "Nonton",
-  "Musik",
-  "Jalan-jalan",
-  "Kumpul teman",
-];
 const daftarMakan = ["Pagi", "Siang", "Malam", "Buah/sayur"];
+
+// Pilihan cepat, diambil dari yang pernah kamu tulis
+const saranOlahraga = computed(() =>
+  kumpulkanSaran(semua.value, "olahraga", ["Lari", "Jalan kaki", "Push up"]),
+);
+const saranMeTime = computed(() =>
+  kumpulkanSaran(semua.value, "meTime", ["Main game", "Baca", "Nonton"]),
+);
 
 // Dipakai untuk pilihan yang boleh lebih dari satu
 function saklar(kunci, item) {
@@ -39,6 +39,10 @@ function ubahAir(ml) {
         +{{ menit }}
       </button>
       <button @click="catatan.durasi = 0">Ulang</button>
+      <IsianBebas
+        v-model="catatan.olahraga"
+        petunjuk="Olahraga apa?"
+        :saran="saranOlahraga" />
     </template>
 
     <template v-else-if="nama === 'Tidur'">
@@ -64,14 +68,10 @@ function ubahAir(ml) {
     </template>
 
     <template v-else-if="nama === 'Me time'">
-      <button
-        v-for="item in daftarMeTime"
-        :key="item"
-        :class="{ dipilih: catatan.meTime.includes(item) }"
-        :aria-pressed="catatan.meTime.includes(item)"
-        @click="saklar('meTime', item)">
-        {{ item }}
-      </button>
+      <IsianBebas
+        v-model="catatan.meTime"
+        petunjuk="Ngapain aja?"
+        :saran="saranMeTime" />
     </template>
 
     <template v-else-if="nama === 'Minum air'">
@@ -100,8 +100,8 @@ function ubahAir(ml) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  padding: calc(36 * var(--s)) calc(80 * var(--s)) calc(18 * var(--s))
+  gap: 8px 14px;
+  padding: calc(34 * var(--s)) calc(60 * var(--s)) calc(16 * var(--s))
     calc(68 * var(--s));
   font-size: max(16px, calc(20 * var(--s)));
   font-style: italic;

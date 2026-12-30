@@ -172,6 +172,9 @@ const namaSorotan = computed(() =>
         <div v-for="kategori in daftarKategori" :key="kategori.nama">
           <dt>{{ kategori.nama }}</dt>
           <dd>{{ kategori.nilai(isiSorotan).join(" ") }}</dd>
+          <dd v-if="kategori.rincian?.(isiSorotan)" class="rincian">
+            {{ kategori.rincian(isiSorotan) }}
+          </dd>
         </div>
       </dl>
       <p v-else class="kosong">
@@ -184,6 +187,15 @@ const namaSorotan = computed(() =>
 </template>
 
 <style scoped>
+.sorotan .rincian {
+  max-width: calc(190 * var(--s));
+  overflow: hidden;
+  font-size: max(14px, calc(16 * var(--s)));
+  font-weight: 600;
+  font-stretch: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .halaman {
   --s: min(1.25px, 100dvh / 800, 100vw / 1536);
   position: relative;

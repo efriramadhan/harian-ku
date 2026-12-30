@@ -3,6 +3,7 @@ const KUNCI = 'harian-ku'
 function catatanKosong() {
     return {
         durasi: 0,
+        olahraga: [],
         jamTidur: '',
         jamBangun: '',
         mood: '',
