@@ -174,4 +174,20 @@ const pantulan = [
     animation: none;
   }
 }
+
+/* Saat halaman dibuka, bulannya terbit */
+.bulan {
+  animation: terbit 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.tanggal {
+  animation: terbit 0.7s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes terbit {
+  from {
+    opacity: 0;
+    translate: 0 40%;
+  }
+}
 </style>

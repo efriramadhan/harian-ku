@@ -182,4 +182,16 @@ li:not(.aktif) .baris:hover .nama {
     width: 96%;
   }
 }
+
+/* Saat halaman dibuka, menunya meluncur masuk bergantian */
+li {
+  animation: meluncur 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  animation-delay: calc(0.1s + var(--urutan) * 80ms);
+}
+
+@keyframes meluncur {
+  from {
+    translate: -110% 0;
+  }
+}
 </style>

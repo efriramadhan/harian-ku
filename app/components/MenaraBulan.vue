@@ -75,6 +75,8 @@ const penanda = computed(() =>
     <g
       v-for="lantai in daftarLantai"
       :key="lantai.nomor"
+      class="lantai"
+      :style="{ '--nomor': lantai.nomor }"
       :class="{ kini: lantai.nomor === hariKe, nanti: lantai.kunci > hariIni }">
       <path v-if="lantai.atap" class="atap" :d="lantai.atap" />
       <path class="dinding" :d="lantai.bentuk" />
@@ -178,5 +180,31 @@ text {
   fill: var(--tinta);
   font-size: 26px;
   font-weight: 800;
+}
+
+/* Saat halaman dibuka, lantainya menumpuk satu per satu dari bawah */
+.lantai {
+  animation: tumpuk 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation-delay: calc(0.2s + var(--nomor) * 28ms);
+}
+
+@keyframes tumpuk {
+  from {
+    opacity: 0;
+    translate: 60px -50px;
+  }
+}
+
+.papan path,
+.papan text,
+.penanda {
+  animation: masuk-kanan 0.4s 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+@keyframes masuk-kanan {
+  from {
+    opacity: 0;
+    translate: 90px 0;
+  }
 }
 </style>
