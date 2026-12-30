@@ -5,7 +5,18 @@ const props = defineProps({
 
 const { hariIni, semua } = useCatatan();
 
-const penuh = computed(() => jumlahTerisi(semua.value[props.tanggal]) / 6);
+const terisi = computed(() => jumlahTerisi(semua.value[props.tanggal]));
+const penuh = computed(() => terisi.value / 6);
+
+// Momen khusus saat kategori terakhir baru saja diisi
+const purnama = ref(false);
+
+watch(terisi, (baru, lama) => {
+  if (lama !== 5 || baru !== 6) return;
+  purnama.value = true;
+  setTimeout(() => (purnama.value = false), 3200);
+});
+
 // Hari ini: jumlah hari beruntun. Hari lain: nama bulannya.
 const keterangan = computed(() => {
   if (props.tanggal !== hariIni) {
@@ -37,31 +48,39 @@ const pantulan = [
 </script>
 
 <template>
-  <div class="pemandangan">
-    <FaseBulan class="bulan" :penuh="penuh" />
+  <div>
+    <div class="pemandangan">
+      <template v-if="purnama">
+        <i class="cincin" />
+        <i class="cincin kedua" />
+      </template>
+      <FaseBulan class="bulan" :penuh="penuh" />
 
-    <div class="tanggal" :class="{ gelap: penuh < 0.5 }">
-      <strong>{{ Number(tanggal.slice(8)) }}</strong>
-      <p>{{ namaHari }}</p>
-      <p class="keterangan">{{ keterangan }}</p>
+      <div class="tanggal" :class="{ gelap: penuh < 0.5 }">
+        <strong>{{ Number(tanggal.slice(8)) }}</strong>
+        <p>{{ namaHari }}</p>
+        <p class="keterangan">{{ keterangan }}</p>
+      </div>
+
+      <MenaraBulan class="menara" :tanggal="tanggal" />
+
+      <div
+        class="pantulan"
+        :style="{ opacity: 0.15 + penuh * 0.7 }"
+        aria-hidden="true">
+        <i
+          v-for="(garis, i) in pantulan"
+          :key="i"
+          :style="{
+            width: `${garis.lebar}%`,
+            marginLeft: `${50 - garis.lebar / 2 + garis.geser}%`,
+            opacity: 1 - i * 0.14,
+            animationDelay: `${i * -0.9}s`,
+          }" />
+      </div>
     </div>
 
-    <MenaraBulan class="menara" :tanggal="tanggal" />
-
-    <div
-      class="pantulan"
-      :style="{ opacity: 0.15 + penuh * 0.7 }"
-      aria-hidden="true">
-      <i
-        v-for="(garis, i) in pantulan"
-        :key="i"
-        :style="{
-          width: `${garis.lebar}%`,
-          marginLeft: `${50 - garis.lebar / 2 + garis.geser}%`,
-          opacity: 1 - i * 0.14,
-          animationDelay: `${i * -0.9}s`,
-        }" />
-    </div>
+    <MomenPurnama :tampil="purnama" :lantai="Number(tanggal.slice(8))" />
   </div>
 </template>
 

@@ -90,30 +90,4 @@ p {
 .sabet-leave-to .pita {
   translate: -110% 0;
 }
-/* Cincin cahaya saat purnama */
-.cincin {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 74%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--bulan);
-  opacity: 0;
-  animation: memancar 1.4s ease-out;
-}
-
-.kedua {
-  animation-delay: 0.35s;
-}
-
-@keyframes memancar {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 0;
-    scale: 1.9;
-  }
-}
 </style>
