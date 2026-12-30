@@ -104,7 +104,7 @@ const pantulan = [
 .menara {
   position: absolute;
   bottom: 0;
-  left: 40%;
+  left: 35%;
   width: 70.6%;
 }
 
