@@ -16,7 +16,7 @@ const aktif = ref("Olahraga");
         :aria-expanded="kategori.nama === aktif"
         @click="aktif = kategori.nama">
         <span class="nama">{{ kategori.nama }}</span>
-        <span class="nilai">
+        <span :key="kategori.nilai(catatan)[0]" class="nilai">
           {{ kategori.nilai(catatan)[0] }}
           <small>{{ kategori.nilai(catatan)[1] }}</small>
         </span>
@@ -192,6 +192,18 @@ li {
 @keyframes meluncur {
   from {
     translate: -110% 0;
+  }
+}
+
+/* Angkanya melompat setiap kali berubah */
+.nilai {
+  animation: lompat 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+@keyframes lompat {
+  from {
+    scale: 1.35;
+    translate: 0 -10px;
   }
 }
 </style>

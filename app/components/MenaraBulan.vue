@@ -207,4 +207,17 @@ text {
     translate: 90px 0;
   }
 }
+
+/* Jendela lantai ini berkilat saat baru menyala */
+.kini .jendela.nyala {
+  transform-origin: center;
+  animation: kilat 0.7s ease-out;
+}
+
+@keyframes kilat {
+  from {
+    fill: var(--kilau);
+    scale: 1.6 7;
+  }
+}
 </style>
